@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab: Thomson vs. Rutherford</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <style>
+        /* Custom animation to make electrons quiver slightly */
+        @keyframes quiver {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, 2px); }
+            75% { transform: translate(2px, -1px); }
+        }
+        .electron-quiver {
+            animation: quiver 3s infinite ease-in-out alternate;
+        }
+
+        /* Animation for alpha particles moving right */
+        /* Slight deflection animation for Thomson prediction */
+        @keyframes alphaMoveSlightDeflect {
+            0% { left: -20px; top: var(--start-y); }
+            100% { left: 105%; top: calc(var(--start-y) + var(--deflection)); }
+        }
+
+        /* Utility to hide pages correctly */
+        .hidden-page {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans min-h-screen p-6">
+
+    <header class="max-w-4xl mx-auto text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-blue-500 mb-4">Physics Lab: Models of the Atom</h1>
+        <p class="text-lg text-gray-400">Visualizing J.J. Thomson's "Plum Pudding" model and its consequences.</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-8">
+        
+        <div id="page1" class="block">
+            <section class="bg-gray-900 rounded-3xl shadow-xl p-8 border border-gray-800 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-blue-900/20 rounded-full blur-3xl -z-10"></div>
+
+                <h2 class="text-3xl font-bold text-center mb-6 text-gray-100">1. The "Plum Pudding" Model</h2>
+                
+                <p class="text-center text-gray-300 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
+                    This depicts a single atom according to J.J. Thomson (proposed in 1904). The large sphere represents a <strong>diffuse cloud of positive charge</strong>. The small blue dots are negatively charged <strong>electrons</strong> embedded evenly within it, like plums in a pudding, balancing the overall charge.
+                </p>
+
+                <div class="relative w-80 h-80 mx-auto mb-12">
+                    <div id="atom-pudding" class="w-full h-full rounded-full bg-gradient-to-br from-red-500/40 to-orange-600/40 shadow-[0_0_60px_rgba(239,68,68,0.2)] flex items-center justify-center text-red-200/70 font-semibold text-xl select-none overflow-hidden relative border-4 border-red-400/20 backdrop-blur-md">
+                        <span class="z-0 text-center leading-tight pointer-events-none">Diffuse<br>Positive<br>Charge</span>
+                        </div>
+                </div>
+
+                <div class="text-center">
+                    <button id="go-to-page2-btn" class="group bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-4 px-10 rounded-2xl shadow-lg shadow-blue-500/20 transition-all transform hover:scale-[1.02] active:scale-[0.98] ring-4 ring-blue-900/50 text-lg">
+                        <span class="flex items-center justify-center gap-3">
+                            Next: Go to Prediction Experiment
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 group-hover:translate-x-1 transition-transform">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </span>
+                    </button>
+                    <p class="text-gray-500 text-sm mt-4">What happens if we shoot particles at this atom?</p>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="page2" class="hidden-page space-y-16">
+            
+            <div>
+                <button id="go-back-btn" class="group flex items-center gap-2 text-gray-400 hover:text-blue-400 transition-colors font-medium py-2 px-4 rounded-lg hover:bg-gray-900/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:-translate-x-1 transition-transform">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    Back to Atom Model
+                </button>
+            </div>
+
+            <section class="bg-gray-900 rounded-3xl shadow-xl p-8 border border-indigo-900/50 relative overflow-hidden">
+                 <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-indigo-900/20 rounded-full blur-3xl -z-10"></div>
+
+                <h2 class="text-3xl font-bold text-center mb-6 text-gray-100">2. Thomson's Prediction for Scattering</h2>
+                <p class="text-center text-gray-300 mb-8 max-w-2xl mx-auto text-lg">
+                    A thought experiment: If we shoot heavy, positively charged Alpha particles (α) at Thomson's "Plum Pudding" atom, what should happen?
+                </p>
+
+                <div class="relative w-full h-80 bg-black/60 rounded-2xl border border-slate-700 overflow-hidden flex items-center justify-center shadow-inner">
+                    
+                    <div class="relative w-56 h-56 rounded-full bg-gradient-to-br from-red-500/30 to-orange-600/30 border-2 border-red-400/20 flex items-center justify-center text-red-200/50 text-sm text-center z-10 backdrop-blur-sm pointer-events-none">
+                        <span class="opacity-60">Target Atom<br>(Diffuse Charge)</span>
+                        <div class="absolute top-[25%] left-[25%] w-3 h-3 bg-blue-500/60 rounded-full shadow-sm shadow-blue-500/50"></div>
+                        <div class="absolute top-[65%] left-[65%] w-3 h-3 bg-blue-500/60 rounded-full shadow-sm shadow-blue-500/50"></div>
+                        <div class="absolute top-[60%] left-[30%] w-3 h-3 bg-blue-500/60 rounded-full shadow-sm shadow-blue-500/50"></div>
+                        <div class="absolute top-[35%] left-[70%] w-3 h-3 bg-blue-500/60 rounded-full shadow-sm shadow-blue-500/50"></div>
+                        <div class="absolute top-[50%] left-[50%] w-3 h-3 bg-blue-500/60 rounded-full shadow-sm shadow-blue-500/50"></div>
+                    </div>
+
+                    <div id="alpha-particle-container" class="absolute inset-0 z-20 pointer-events-none">
+                        </div>
+                     <div class="absolute left-0 h-40 w-10 bg-gradient-to-r from-gray-800 to-transparent border-l-4 border-yellow-500/50 rounded-r-xl z-30 flex items-center pl-1 shadow-lg">
+                        <span class="text-yellow-500/80 text-sm font-bold rotate-90 whitespace-nowrap drop-shadow">α Emitter</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-indigo-950/50 border-l-8 border-yellow-500 rounded-r-2xl shadow-md">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mr-2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-4.5m-1.5 4.5a6.01 6.01 0 00-1.5-4.5m0 0A6.01 6.01 0 0112 3a6.01 6.01 0 011.5 4.5m-3 0h3" />
+                        </svg>
+                        The Hypothesis
+                    </h3>
+                    <p class="text-lg text-indigo-100 font-medium leading-relaxed">
+                        Since the positive charge and mass in Thomson’s model are <strong>evenly distributed </strong>, the heavy alpha particles should pass through with only small deflection</strong>. The "pudding" isn't concentrated or dense enough to exert a strong repulsive force on them.
+                    </p>
+                </div>
+            </section>
+
+            <section class="bg-gray-900/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-blue-900/50 prose prose-invert prose-lg max-w-none">
+                <div class="border-b border-gray-800 pb-6 mb-6">
+                    <h2 class="text-3xl font-bold text-blue-400 m-0">Analysis: Comparing with Reality</h2>
+                    <p class="text-gray-400 text-lg mt-2 lead">
+                        This prediction was tested by Ernest Rutherford's gold foil experiment. Let's see how the "Plum Pudding" model holds up.
+                    </p>
+                </div>
+
+                <h3 class="text-gray-200 flex items-center">
+                    <span class="bg-blue-900/50 text-blue-300 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg font-bold">i</span>
+                    The Actual Experiment Results
+                </h3>
+                <p class="text-gray-300 ml-11">
+                    When the experiment was actually performed, what were the results?
+                </p>
+                <div class="ml-11 bg-green-950/30 p-6 rounded-2xl border-l-4 border-green-500 not-prose shadow-inner">
+                    <strong class="text-green-400 block mb-3 text-xl">Actual Observation Data:</strong>
+                    <ul class="list-disc list-inside space-y-3 text-gray-200 text-lg">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 mr-2 text-green-500 shrink-0 mt-0.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span>Most alpha particles passed straight through, as predicted. (1 mark)</span>
+                        </li>
+                        <li class="flex items-start bg-green-900/40 p-2 rounded-lg -ml-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 mr-2 text-yellow-400 shrink-0 mt-0.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+                            <span class="font-semibold text-green-100">However, a small number were scattered at very large angles, and a few even rebounded completely backward. (1 mark)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 class="text-gray-200 flex items-center mt-10">
+                    <span class="bg-blue-900/50 text-blue-300 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg font-bold">ii</span>
+                    Conclusion on Thomson's Model
+                </h3>
+                <p class="text-gray-300 ml-11">
+                    Why can't Thomson’s atomic model explain these results?
+                </p>
+                <div class="ml-11 bg-red-950/30 p-6 rounded-2xl border-l-4 border-red-500 not-prose shadow-inner">
+                    <strong class="text-red-400 block mb-3 text-xl">Critical Failure:</strong>
+                    <p class="text-gray-200 text-lg leading-relaxed">
+                        The Thomson model fails because its positive charge is <strong>too diffuse (spread out)</strong>. As shown in the simulation above, a diffuse charge cannot exert enough repulsive force to turn back a fast, heavy alpha particle.
+                    </p>
+                    <p class="text-gray-300 mt-4 pt-4 border-t border-red-900/50 font-medium">
+                        👉 Therefore, the positive charge must be concentrated in a tiny, dense center (the nucleus) to cause such dramatic deflections. Thomson's model is incorrect.
+                    </p>
+                </div>
+            </section>
+            
+            <footer class="text-center text-gray-600 text-sm pt-8 pb-4">
+                Physics Class Prototype | End of Module
+            </footer>
+        </div>
+
+    </main>
+
+
+    <script>
+        // ==================================================================
+        // PAGE NAVIGATION LOGIC (Fixed)
+        // ==================================================================
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const goToPage2Btn = document.getElementById('go-to-page2-btn');
+        const goBackBtn = document.getElementById('go-back-btn');
+
+        function showPage2() {
+            page1.classList.add('hidden-page');
+            page2.classList.remove('hidden-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startSimulation(); // Start the Rutherford sim only when visible
+        }
+
+        function showPage1() {
+            page2.classList.add('hidden-page');
+            page1.classList.remove('hidden-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            stopSimulation(); // Stop the Rutherford sim to save resources
+        }
+
+        // Attach event listeners to buttons
+        goToPage2Btn.addEventListener('click', showPage2);
+        goBackBtn.addEventListener('click', showPage1);
+
+
+        // ==================================================================
+        // PART 1 JS: Distribute Electrons Evenly (Vogel's Spiral) - RESTORED
+        // ==================================================================
+        function distributeElectronsEvenly() {
+            const pudding = document.getElementById('atom-pudding');
+            // Safety check to ensure element exists before running
+            if (!pudding) { console.error("Pudding element not found!"); return; }
+
+            const numElectrons = 12; 
+            const centerX = 50; // percent
+            const centerY = 50; // percent
+            const maxRadiusScale = 42; 
+            // Golden angle in radians for even packing
+            const goldenAngle = 137.508 * (Math.PI / 180); 
+
+            for (let i = 1; i <= numElectrons; i++) {
+                const electron = document.createElement('div');
+                
+                // Calculate position using polar coordinates based on golden angle spiral
+                const r = Math.sqrt(i / numElectrons) * maxRadiusScale;
+                const theta = i * goldenAngle;
+
+                // Convert polar to cartesian offsets
+                const xOffset = r * Math.cos(theta);
+                const yOffset = r * Math.sin(theta);
+
+                const leftPos = centerX + xOffset;
+                const topPos = centerY + yOffset;
+
+                // Tailwind styles for the electron plum
+                electron.className = `electron electron-quiver absolute w-8 h-8 rounded-full bg-blue-600 border-2 border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.6)] flex items-center justify-center text-white font-bold text-xl z-10 select-none pointer-events-none`;
+                electron.innerText = '-';
+                electron.style.left = `${leftPos}%`;
+                electron.style.top = `${topPos}%`;
+                // Center the div on the coordinate
+                electron.style.marginLeft = '-1rem'; 
+                electron.style.marginTop = '-1rem';
+
+                // Add slightly different animation delays so they don't quiver perfectly in sync
+                electron.style.animationDelay = `${i * 0.15}s`;
+
+                pudding.appendChild(electron);
+            }
+        }
+
+
+        // ==================================================================
+        // PART 2 JS: Rutherford Alpha Particle Spawner (Simulation)
+        // ==================================================================
+        let simulationInterval;
+
+        function spawnAlphaParticle() {
+            const container = document.getElementById('alpha-particle-container');
+            if (!container) return;
+            // Performance limiter
+            if (container.childElementCount > 20) return;
+
+            const particle = document.createElement('div');
+            // Style: A bright yellow/white energetic dot with a trail effect
+            particle.className = 'absolute w-3 h-3 bg-yellow-300 rounded-full shadow-[0_0_10px_rgba(253,224,71,0.9),0_0_4px_rgba(255,255,255,1)] z-20 will-change-transform border border-yellow-100';
+            
+            // Start position settings
+            const startYVal = 15 + (Math.random() * 70); // Aim at the central 70%
+            const startYStr = `${startYVal}%`;
+            
+            // Physics: Thomson Prediction -> deflection is almost zero.
+            const deflectionVal = (Math.random() - 0.5) * 3; 
+            const deflectionStr = `${deflectionVal}%`;
+
+            // Set CSS custom properties for animation
+            particle.style.setProperty('--start-y', startYStr);
+            particle.style.setProperty('--deflection', deflectionStr);
+            
+            // Apply animation with variable speed (1.2s - 1.8s)
+            const duration = 1200 + Math.random() * 600;
+            particle.style.animation = `alphaMoveSlightDeflect ${duration}ms linear forwards`;
+
+            container.appendChild(particle);
+
+            // Self-cleanup
+            setTimeout(() => {
+                if (container.contains(particle)) {
+                    particle.remove();
+                }
+            }, duration + 50);
+        }
+
+        function startSimulation() {
+            if (!simulationInterval) {
+                // Spawn rapidly for a busy beam effect
+                simulationInterval = setInterval(spawnAlphaParticle, 250);
+            }
+        }
+
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+                // Clear existing particles just in case
+                const container = document.getElementById('alpha-particle-container');
+                if (container) container.innerHTML = '';
+            }
+        }
+
+
+        // ==================================================================
+        // Initialization on Load
+        // ==================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Physics Lab Loaded. Initializing...");
+            // 1. Generate electrons for Page 1 model
+            distributeElectronsEvenly();
+            
+            // Ensure Page 1 is visible and Page 2 is hidden initially
+            page1.classList.remove('hidden-page');
+            page2.classList.add('hidden-page');
+        });
+
+    </script>
+</body>
+</html>
